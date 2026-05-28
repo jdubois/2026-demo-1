@@ -8,6 +8,7 @@ import { useTicketStore } from '@/stores/tickets'
 const store = useTicketStore()
 const query = ref('')
 const statusFilter = ref('ALL')
+const assigneeFilter = ref('ALL')
 const editingTicket = ref(null)
 
 const filteredTickets = computed(() => {
@@ -15,8 +16,12 @@ const filteredTickets = computed(() => {
 
   return store.tickets.filter((ticket) => {
     const matchesStatus = statusFilter.value === 'ALL' || ticket.status === statusFilter.value
-    const searchable = `${ticket.title} ${ticket.repository}`.toLowerCase()
-    return matchesStatus && (!normalizedQuery || searchable.includes(normalizedQuery))
+    const matchesAssignee =
+      assigneeFilter.value === 'ALL' ||
+      (assigneeFilter.value === 'UNASSIGNED' && !ticket.assignee) ||
+      ticket.assignee?.id?.toString() === assigneeFilter.value
+    const searchable = `${ticket.title} ${ticket.repository} ${ticket.assignee?.username ?? ''}`.toLowerCase()
+    return matchesStatus && matchesAssignee && (!normalizedQuery || searchable.includes(normalizedQuery))
   })
 })
 
@@ -70,8 +75,8 @@ async function remove(ticket) {
             <small>Dépôts</small>
           </div>
           <div class="stat-tile">
-            <span>{{ store.statusCounts.find((status) => status.value === 'DONE')?.count ?? 0 }}</span>
-            <small>Terminés</small>
+            <span>{{ store.assignedCount }}</span>
+            <small>Assignés</small>
           </div>
         </div>
       </div>
@@ -87,6 +92,7 @@ async function remove(ticket) {
       <TicketForm
         :ticket="editingTicket"
         :statuses="store.statuses"
+        :users="store.users"
         :saving="store.saving"
         @submit="submit"
         @cancel="editingTicket = null"
@@ -97,7 +103,7 @@ async function remove(ticket) {
       <div class="card border-0 shadow-sm mb-4 filters-card">
         <div class="card-body p-3 p-lg-4">
           <div class="row g-3 align-items-center">
-            <div class="col-md-7">
+            <div class="col-md-4">
               <label class="visually-hidden" for="search">Rechercher des tickets</label>
               <div class="input-group">
                 <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
@@ -109,12 +115,22 @@ async function remove(ticket) {
                 />
               </div>
             </div>
-            <div class="col-md-5">
+            <div class="col-md-4">
               <label class="visually-hidden" for="statusFilter">Filtrer par statut</label>
               <select id="statusFilter" v-model="statusFilter" class="form-select">
                 <option value="ALL">Tous les statuts</option>
                 <option v-for="status in store.statuses" :key="status.value" :value="status.value">
                   {{ status.label }} ({{ store.statusCounts.find((item) => item.value === status.value)?.count ?? 0 }})
+                </option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="visually-hidden" for="assigneeFilter">Filtrer par assigné</label>
+              <select id="assigneeFilter" v-model="assigneeFilter" class="form-select">
+                <option value="ALL">Tous les assignés</option>
+                <option value="UNASSIGNED">Non assignés</option>
+                <option v-for="user in store.users" :key="user.id" :value="user.id.toString()">
+                  {{ user.username }}
                 </option>
               </select>
             </div>
@@ -138,10 +154,12 @@ async function remove(ticket) {
           <TicketCard
             :ticket="ticket"
             :statuses="store.statuses"
+            :users="store.users"
             :saving="store.saving"
             @edit="edit"
             @remove="remove"
             @status-change="store.changeStatus"
+            @assignee-change="store.changeAssignee"
           />
         </div>
       </div>

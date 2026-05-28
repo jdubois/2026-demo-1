@@ -10,13 +10,21 @@ defineProps({
     type: Array,
     required: true,
   },
+  users: {
+    type: Array,
+    required: true,
+  },
   saving: {
     type: Boolean,
     default: false,
   },
 })
 
-defineEmits(['edit', 'remove', 'status-change'])
+defineEmits(['edit', 'remove', 'status-change', 'assignee-change'])
+
+function toAssigneeId(value) {
+  return value === '' ? null : Number(value)
+}
 </script>
 
 <template>
@@ -28,6 +36,9 @@ defineEmits(['edit', 'remove', 'status-change'])
           <h2 class="h5 mt-3 mb-2">{{ ticket.title }}</h2>
           <p class="repository mb-0">
             <i class="bi bi-github me-2"></i>{{ ticket.repository }}
+          </p>
+          <p class="assignee mb-0 mt-2">
+            <i class="bi bi-person-circle me-2"></i>{{ ticket.assignee?.username ?? 'Non assigné' }}
           </p>
         </div>
         <a class="btn btn-sm btn-outline-dark rounded-pill" :href="ticket.link" target="_blank" rel="noreferrer">
@@ -44,6 +55,18 @@ defineEmits(['edit', 'remove', 'status-change'])
         >
           <option v-for="status in statuses" :key="status.value" :value="status.value">
             {{ status.label }}
+          </option>
+        </select>
+
+        <select
+          class="form-select form-select-sm"
+          :value="ticket.assignee?.id ?? ''"
+          :disabled="saving"
+          @change="$emit('assignee-change', ticket, toAssigneeId($event.target.value))"
+        >
+          <option value="">Non assigné</option>
+          <option v-for="user in users" :key="user.id" :value="user.id">
+            {{ user.username }}
           </option>
         </select>
 

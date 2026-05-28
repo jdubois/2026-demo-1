@@ -7,6 +7,7 @@ import com.jdubois.ticketmanager.domain.TicketStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 public record TicketRequest(
@@ -27,5 +28,7 @@ public record TicketRequest(
                 message = "Le lien doit pointer vers une issue GitHub")
         String link,
         @NotNull(message = "Le statut est obligatoire")
-        TicketStatus status) {
+        TicketStatus status,
+        @Positive(message = "L'assigné doit être valide")
+        Long assigneeId) {
 }
