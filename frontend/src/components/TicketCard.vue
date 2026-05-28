@@ -31,7 +31,7 @@ defineEmits(['edit', 'remove', 'status-change'])
           </p>
         </div>
         <a class="btn btn-sm btn-outline-dark rounded-pill" :href="ticket.link" target="_blank" rel="noreferrer">
-          Open <i class="bi bi-box-arrow-up-right ms-1"></i>
+          Ouvrir <i class="bi bi-box-arrow-up-right ms-1"></i>
         </a>
       </div>
 
@@ -48,10 +48,10 @@ defineEmits(['edit', 'remove', 'status-change'])
         </select>
 
         <button class="btn btn-sm btn-light" type="button" @click="$emit('edit', ticket)">
-          <i class="bi bi-pencil-square me-1"></i>Edit
+          <i class="bi bi-pencil-square me-1"></i>Modifier
         </button>
         <button class="btn btn-sm btn-outline-danger" type="button" @click="$emit('remove', ticket)">
-          <i class="bi bi-trash3 me-1"></i>Remove
+          <i class="bi bi-trash3 me-1"></i>Supprimer
         </button>
       </div>
     </div>

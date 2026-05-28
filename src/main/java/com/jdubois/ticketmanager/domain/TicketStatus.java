@@ -1,10 +1,10 @@
 package com.jdubois.ticketmanager.domain;
 
 public enum TicketStatus {
-    NEW("New lead"),
-    SHORTLISTED("Shortlisted"),
-    WORKING("Working"),
-    DONE("Done");
+    NEW("Nouveau"),
+    SHORTLISTED("Présélectionné"),
+    WORKING("En cours"),
+    DONE("Terminé");
 
     private final String label;
 
