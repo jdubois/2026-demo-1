@@ -38,11 +38,11 @@ function toAssigneeId(value) {
             <i class="bi bi-github me-2"></i>{{ ticket.repository }}
           </p>
           <p class="assignee mb-0 mt-2">
-            <i class="bi bi-person-circle me-2"></i>{{ ticket.assignee?.username ?? 'Unassigned' }}
+            <i class="bi bi-person-circle me-2"></i>{{ ticket.assignee?.username ?? 'Non assigné' }}
           </p>
         </div>
         <a class="btn btn-sm btn-outline-dark rounded-pill" :href="ticket.link" target="_blank" rel="noreferrer">
-          Open <i class="bi bi-box-arrow-up-right ms-1"></i>
+          Ouvrir <i class="bi bi-box-arrow-up-right ms-1"></i>
         </a>
       </div>
 
@@ -64,17 +64,17 @@ function toAssigneeId(value) {
           :disabled="saving"
           @change="$emit('assignee-change', ticket, toAssigneeId($event.target.value))"
         >
-          <option value="">Unassigned</option>
+          <option value="">Non assigné</option>
           <option v-for="user in users" :key="user.id" :value="user.id">
             {{ user.username }}
           </option>
         </select>
 
         <button class="btn btn-sm btn-light" type="button" @click="$emit('edit', ticket)">
-          <i class="bi bi-pencil-square me-1"></i>Edit
+          <i class="bi bi-pencil-square me-1"></i>Modifier
         </button>
         <button class="btn btn-sm btn-outline-danger" type="button" @click="$emit('remove', ticket)">
-          <i class="bi bi-trash3 me-1"></i>Remove
+          <i class="bi bi-trash3 me-1"></i>Supprimer
         </button>
       </div>
     </div>

@@ -8,10 +8,10 @@ import { RouterLink, RouterView } from 'vue-router'
       <div class="container">
         <RouterLink class="navbar-brand d-flex align-items-center gap-2 fw-bold" to="/tickets">
           <span class="brand-icon"><i class="bi bi-stars"></i></span>
-          Good First Ticket Finder
+          Sélecteur de bons premiers tickets
         </RouterLink>
         <span class="navbar-text d-none d-lg-inline">
-          Curate Java OSS issues worth helping with.
+          Sélectionnez les issues Java open source où contribuer.
         </span>
       </div>
     </nav>

@@ -4,5 +4,7 @@ import com.jdubois.ticketmanager.domain.TicketStatus;
 
 import jakarta.validation.constraints.NotNull;
 
-public record TicketStatusUpdateRequest(@NotNull TicketStatus status) {
+public record TicketStatusUpdateRequest(
+        @NotNull(message = "Le statut est obligatoire")
+        TicketStatus status) {
 }

@@ -12,6 +12,15 @@ import {
   updateTicketStatus,
 } from '@/services/ticketApi'
 
+const fieldLabels = {
+  title: 'Titre',
+  repository: 'Dépôt GitHub',
+  link: 'Lien GitHub',
+  status: 'Statut',
+  assigneeId: 'Assigné',
+  request: 'Requête',
+}
+
 export const useTicketStore = defineStore('tickets', () => {
   const tickets = ref([])
   const statuses = ref([])
@@ -109,10 +118,14 @@ export const useTicketStore = defineStore('tickets', () => {
   function toMessage(exception) {
     const validationErrors = exception.details?.errors
     if (Array.isArray(validationErrors) && validationErrors.length > 0) {
-      return validationErrors.map((item) => `${item.field}: ${item.message}`).join(', ')
+      return validationErrors.map((item) => `${fieldLabelFor(item.field)} : ${item.message}`).join(', ')
     }
 
-    return exception.message ?? 'Something went wrong'
+    return exception.message ?? 'Une erreur est survenue'
+  }
+
+  function fieldLabelFor(field) {
+    return fieldLabels[field] ?? field
   }
 
   return {

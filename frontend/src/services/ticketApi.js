@@ -12,7 +12,7 @@ async function request(path, options = {}) {
   const data = body ? JSON.parse(body) : null
 
   if (!response.ok) {
-    const error = new Error(data?.message ?? data?.detail ?? `Request failed with ${response.status}`)
+    const error = new Error(data?.message ?? data?.detail ?? `La requête a échoué avec le statut ${response.status}`)
     error.status = response.status
     error.details = data
     throw error

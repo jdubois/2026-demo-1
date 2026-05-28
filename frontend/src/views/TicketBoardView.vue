@@ -47,7 +47,7 @@ function edit(ticket) {
 }
 
 async function remove(ticket) {
-  if (window.confirm(`Remove "${ticket.title}" from your ticket list?`)) {
+  if (window.confirm(`Retirer "${ticket.title}" de votre liste de tickets ?`)) {
     await store.remove(ticket)
   }
 }
@@ -57,11 +57,11 @@ async function remove(ticket) {
   <section class="hero-card mb-4">
     <div class="row align-items-center g-4">
       <div class="col-lg-7">
-        <p class="eyebrow text-white-50 mb-2">Java Open Source contribution desk</p>
-        <h1 class="display-5 fw-bold text-white mb-3">Find, shortlist, and finish helpful GitHub tickets.</h1>
+        <p class="eyebrow text-white-50 mb-2">Tableau de bord des contributions Java open source</p>
+        <h1 class="display-5 fw-bold text-white mb-3">Trouvez, sélectionnez et terminez des tickets GitHub utiles.</h1>
         <p class="lead text-white-75 mb-0">
-          Manage good first issues discovered from GitHub MCP searches, keep their current status visible, and jump
-          straight to the repository when it is time to contribute.
+          Gérez les issues « good first issue » trouvées via les recherches GitHub MCP, gardez leur statut à jour et
+          ouvrez le dépôt au moment de contribuer.
         </p>
       </div>
       <div class="col-lg-5">
@@ -72,11 +72,11 @@ async function remove(ticket) {
           </div>
           <div class="stat-tile">
             <span>{{ repositoriesCount }}</span>
-            <small>Repositories</small>
+            <small>Dépôts</small>
           </div>
           <div class="stat-tile">
             <span>{{ store.assignedCount }}</span>
-            <small>Assigned</small>
+            <small>Assignés</small>
           </div>
         </div>
       </div>
@@ -104,31 +104,31 @@ async function remove(ticket) {
         <div class="card-body p-3 p-lg-4">
           <div class="row g-3 align-items-center">
             <div class="col-md-4">
-              <label class="visually-hidden" for="search">Search tickets</label>
+              <label class="visually-hidden" for="search">Rechercher des tickets</label>
               <div class="input-group">
                 <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
                 <input
                   id="search"
                   v-model="query"
                   class="form-control"
-                  placeholder="Search by title or repository"
+                  placeholder="Rechercher par titre ou dépôt"
                 />
               </div>
             </div>
             <div class="col-md-4">
-              <label class="visually-hidden" for="statusFilter">Filter status</label>
+              <label class="visually-hidden" for="statusFilter">Filtrer par statut</label>
               <select id="statusFilter" v-model="statusFilter" class="form-select">
-                <option value="ALL">All statuses</option>
+                <option value="ALL">Tous les statuts</option>
                 <option v-for="status in store.statuses" :key="status.value" :value="status.value">
                   {{ status.label }} ({{ store.statusCounts.find((item) => item.value === status.value)?.count ?? 0 }})
                 </option>
               </select>
             </div>
             <div class="col-md-4">
-              <label class="visually-hidden" for="assigneeFilter">Filter assignee</label>
+              <label class="visually-hidden" for="assigneeFilter">Filtrer par assigné</label>
               <select id="assigneeFilter" v-model="assigneeFilter" class="form-select">
-                <option value="ALL">All assignees</option>
-                <option value="UNASSIGNED">Unassigned</option>
+                <option value="ALL">Tous les assignés</option>
+                <option value="UNASSIGNED">Non assignés</option>
                 <option v-for="user in store.users" :key="user.id" :value="user.id.toString()">
                   {{ user.username }}
                 </option>
@@ -140,13 +140,13 @@ async function remove(ticket) {
 
       <div v-if="store.loading" class="loading-state">
         <div class="spinner-border text-primary" role="status"></div>
-        <span>Loading tickets from the database...</span>
+        <span>Chargement des tickets depuis la base de données...</span>
       </div>
 
       <div v-else-if="filteredTickets.length === 0" class="empty-state">
         <i class="bi bi-inbox"></i>
-        <h2 class="h4">No matching tickets</h2>
-        <p>Adjust the filters or add a new GitHub issue to start tracking it.</p>
+        <h2 class="h4">Aucun ticket correspondant</h2>
+        <p>Ajustez les filtres ou ajoutez une issue GitHub pour commencer le suivi.</p>
       </div>
 
       <div v-else class="row g-3">

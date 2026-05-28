@@ -142,6 +142,6 @@ class TicketControllerTests {
                                 }
                                 """))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("Validation failed"));
+                .andExpect(jsonPath("$.message").value("La validation a échoué"));
     }
 }
