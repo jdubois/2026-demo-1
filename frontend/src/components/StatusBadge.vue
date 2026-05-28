@@ -11,10 +11,10 @@ const props = defineProps({
 })
 
 const badgeClasses = {
-  NEW: 'text-bg-primary',
-  SHORTLISTED: 'text-bg-warning',
-  WORKING: 'text-bg-info',
-  DONE: 'text-bg-success',
+  NEW: 'status-badge--new',
+  SHORTLISTED: 'status-badge--shortlisted',
+  WORKING: 'status-badge--working',
+  DONE: 'status-badge--done',
 }
 
 function labelFor(status) {
@@ -23,7 +23,7 @@ function labelFor(status) {
 </script>
 
 <template>
-  <span class="badge rounded-pill status-badge" :class="badgeClasses[status] ?? 'text-bg-secondary'">
+  <span class="status-badge" :class="badgeClasses[status] ?? 'status-badge--default'">
     {{ labelFor(status) }}
   </span>
 </template>

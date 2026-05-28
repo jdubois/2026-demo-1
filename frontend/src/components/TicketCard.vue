@@ -20,23 +20,27 @@ defineEmits(['edit', 'remove', 'status-change'])
 </script>
 
 <template>
-  <article class="card ticket-card h-100 border-0 shadow-sm">
-    <div class="card-body p-4">
-      <div class="d-flex align-items-start justify-content-between gap-3">
-        <div>
-          <StatusBadge :status="ticket.status" :statuses="statuses" />
-          <h2 class="h5 mt-3 mb-2">{{ ticket.title }}</h2>
-          <p class="repository mb-0">
-            <i class="bi bi-github me-2"></i>{{ ticket.repository }}
-          </p>
-        </div>
-        <a class="btn btn-sm btn-outline-dark rounded-pill" :href="ticket.link" target="_blank" rel="noreferrer">
-          Open <i class="bi bi-box-arrow-up-right ms-1"></i>
-        </a>
+  <article class="ticket-card">
+    <div class="ticket-card-main">
+      <div class="ticket-icon">
+        <i class="bi bi-git"></i>
       </div>
 
-      <div class="ticket-actions mt-4">
+      <div class="ticket-summary">
+        <StatusBadge :status="ticket.status" :statuses="statuses" />
+        <h2>{{ ticket.title }}</h2>
+        <p class="repository">
+          <i class="bi bi-github"></i>
+          {{ ticket.repository }}
+        </p>
+      </div>
+    </div>
+
+    <div class="ticket-card-controls">
+      <div class="status-control">
+        <label :for="`ticket-status-${ticket.id}`">Status</label>
         <select
+          :id="`ticket-status-${ticket.id}`"
           class="form-select form-select-sm"
           :value="ticket.status"
           :disabled="saving"
@@ -46,8 +50,14 @@ defineEmits(['edit', 'remove', 'status-change'])
             {{ status.label }}
           </option>
         </select>
+      </div>
 
-        <button class="btn btn-sm btn-light" type="button" @click="$emit('edit', ticket)">
+      <div class="ticket-actions">
+        <a class="btn btn-sm btn-outline-primary" :href="ticket.link" target="_blank" rel="noreferrer">
+          Open issue <i class="bi bi-box-arrow-up-right ms-1"></i>
+        </a>
+
+        <button class="btn btn-sm btn-outline-secondary" type="button" @click="$emit('edit', ticket)">
           <i class="bi bi-pencil-square me-1"></i>Edit
         </button>
         <button class="btn btn-sm btn-outline-danger" type="button" @click="$emit('remove', ticket)">
