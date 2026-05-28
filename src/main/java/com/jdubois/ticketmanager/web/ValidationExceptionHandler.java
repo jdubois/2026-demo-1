@@ -19,15 +19,15 @@ public class ValidationExceptionHandler {
         List<FieldValidationError> errors = exception.getBindingResult().getFieldErrors().stream()
                 .map(this::toValidationError)
                 .toList();
-        return new ValidationErrorResponse("Validation failed", errors);
+        return new ValidationErrorResponse("La validation a échoué", errors);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ValidationErrorResponse handleUnreadableMessage() {
         return new ValidationErrorResponse(
-                "Request body is invalid",
-                List.of(new FieldValidationError("request", "Check the JSON payload and status value")));
+                "Le corps de la requête est invalide",
+                List.of(new FieldValidationError("request", "Vérifiez le JSON envoyé et la valeur du statut")));
     }
 
     private FieldValidationError toValidationError(FieldError error) {

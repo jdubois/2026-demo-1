@@ -56,7 +56,7 @@ public class TicketController {
     @ResponseStatus(HttpStatus.CREATED)
     public TicketResponse create(@Valid @RequestBody TicketRequest request) {
         if (ticketRepository.existsByLink(normalize(request.link()))) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "A ticket with this GitHub link already exists");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Un ticket avec ce lien GitHub existe déjà");
         }
 
         Ticket ticket = new Ticket(
@@ -71,7 +71,7 @@ public class TicketController {
     public TicketResponse update(@PathVariable Long id, @Valid @RequestBody TicketRequest request) {
         Ticket ticket = findTicket(id);
         if (ticketRepository.existsByLinkAndIdNot(normalize(request.link()), id)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "A ticket with this GitHub link already exists");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Un ticket avec ce lien GitHub existe déjà");
         }
 
         apply(request, ticket);
@@ -96,7 +96,7 @@ public class TicketController {
 
     private Ticket findTicket(Long id) {
         return ticketRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Ticket not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Ticket introuvable"));
     }
 
     private void apply(TicketRequest request, Ticket ticket) {

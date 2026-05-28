@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Frontend Not Built</title>
+  <title>Frontend non construit</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -41,27 +41,27 @@
 </head>
 <body>
   <div class="card">
-    <span class="badge">⚠ Development Notice</span>
-    <h1>The frontend has not been built yet</h1>
-    <p class="subtitle">The Spring Boot backend is running, but the frontend assets are missing from
+    <span class="badge">⚠ Avis de développement</span>
+    <h1>Le frontend n'a pas encore été construit</h1>
+    <p class="subtitle">Le backend Spring Boot fonctionne, mais les ressources frontend sont absentes de
       <code>src/main/resources/static/</code>.</p>
 
-    <h2>Option 1 — Development mode <em>(recommended)</em></h2>
-    <p>Run the frontend dev server alongside Spring Boot for hot-reload:</p>
+    <h2>Option 1 — Mode développement <em>(recommandé)</em></h2>
+    <p>Exécutez le serveur de développement frontend avec Spring Boot pour le rechargement à chaud :</p>
     <pre><code># Terminal 1 — backend
 DEV_MODE=true ./mvnw spring-boot:run
 
-# Terminal 2 — frontend (hot-reload on http://localhost:${VITE_PORT:-5173})
+# Terminal 2 — frontend (rechargement à chaud sur http://localhost:${VITE_PORT:-5173})
 cd frontend &amp;&amp; npm run dev</code></pre>
 
-    <h2>Option 2 — Full build</h2>
-    <p>Build everything into a single JAR:</p>
+    <h2>Option 2 — Build complet</h2>
+    <p>Construisez tout dans un seul JAR :</p>
     <pre><code>./mvnw clean package
 java -jar target/*.jar</code></pre>
 
     <hr class="divider">
-    <p class="note">This placeholder page is automatically replaced when the frontend is built.
-      The build output is directed to <code>src/main/resources/static/</code>, which overwrites this file.</p>
+    <p class="note">Cette page temporaire est remplacée automatiquement lorsque le frontend est construit.
+      Le résultat du build est dirigé vers <code>src/main/resources/static/</code>, ce qui remplace ce fichier.</p>
   </div>
 </body>
 </html>
