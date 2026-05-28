@@ -1,0 +1,59 @@
+<script setup>
+import StatusBadge from '@/components/StatusBadge.vue'
+
+defineProps({
+  ticket: {
+    type: Object,
+    required: true,
+  },
+  statuses: {
+    type: Array,
+    required: true,
+  },
+  saving: {
+    type: Boolean,
+    default: false,
+  },
+})
+
+defineEmits(['edit', 'remove', 'status-change'])
+</script>
+
+<template>
+  <article class="card ticket-card h-100 border-0 shadow-sm">
+    <div class="card-body p-4">
+      <div class="d-flex align-items-start justify-content-between gap-3">
+        <div>
+          <StatusBadge :status="ticket.status" :statuses="statuses" />
+          <h2 class="h5 mt-3 mb-2">{{ ticket.title }}</h2>
+          <p class="repository mb-0">
+            <i class="bi bi-github me-2"></i>{{ ticket.repository }}
+          </p>
+        </div>
+        <a class="btn btn-sm btn-outline-dark rounded-pill" :href="ticket.link" target="_blank" rel="noreferrer">
+          Open <i class="bi bi-box-arrow-up-right ms-1"></i>
+        </a>
+      </div>
+
+      <div class="ticket-actions mt-4">
+        <select
+          class="form-select form-select-sm"
+          :value="ticket.status"
+          :disabled="saving"
+          @change="$emit('status-change', ticket, $event.target.value)"
+        >
+          <option v-for="status in statuses" :key="status.value" :value="status.value">
+            {{ status.label }}
+          </option>
+        </select>
+
+        <button class="btn btn-sm btn-light" type="button" @click="$emit('edit', ticket)">
+          <i class="bi bi-pencil-square me-1"></i>Edit
+        </button>
+        <button class="btn btn-sm btn-outline-danger" type="button" @click="$emit('remove', ticket)">
+          <i class="bi bi-trash3 me-1"></i>Remove
+        </button>
+      </div>
+    </div>
+  </article>
+</template>

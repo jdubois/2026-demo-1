@@ -1,0 +1,198 @@
+:root {
+  color: #172033;
+  background: #101828;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(99, 102, 241, 0.38), transparent 32rem),
+    radial-gradient(circle at bottom right, rgba(20, 184, 166, 0.28), transparent 28rem),
+    linear-gradient(135deg, #0f172a 0%, #1e293b 45%, #111827 100%);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.glass-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.brand-icon {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1, #14b8a6);
+  border-radius: 0.85rem;
+  box-shadow: 0 0.75rem 2rem rgba(99, 102, 241, 0.35);
+}
+
+.aurora {
+  position: fixed;
+  z-index: 0;
+  width: 24rem;
+  height: 24rem;
+  pointer-events: none;
+  filter: blur(52px);
+  opacity: 0.32;
+}
+
+.aurora-one {
+  top: 5rem;
+  left: -7rem;
+  background: #8b5cf6;
+}
+
+.aurora-two {
+  right: -8rem;
+  bottom: 5rem;
+  background: #06b6d4;
+}
+
+main.container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-card {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(79, 70, 229, 0.94), rgba(8, 145, 178, 0.86)),
+    url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.12'%3E%3Cpath d='M0 0h140v140H0z'/%3E%3Cpath d='M70 0v140M0 70h140'/%3E%3C/g%3E%3C/svg%3E");
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2rem;
+  box-shadow: 0 2rem 5rem rgba(15, 23, 42, 0.28);
+}
+
+.text-white-75 {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.stat-tile {
+  padding: 1.25rem;
+  text-align: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(16px);
+}
+
+.stat-tile span {
+  display: block;
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.stat-tile small {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ticket-form,
+.filters-card,
+.ticket-card,
+.empty-state,
+.loading-state {
+  border-radius: 1.5rem;
+}
+
+.ticket-form {
+  position: sticky;
+  top: 6rem;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.ticket-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ticket-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 1rem 2.5rem rgba(15, 23, 42, 0.16) !important;
+}
+
+.repository {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.status-badge {
+  letter-spacing: 0.02em;
+}
+
+.ticket-actions {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) auto auto;
+  gap: 0.5rem;
+}
+
+.empty-state,
+.loading-state {
+  display: grid;
+  min-height: 18rem;
+  place-items: center;
+  padding: 3rem;
+  text-align: center;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.empty-state i {
+  font-size: 3rem;
+  color: #94a3b8;
+}
+
+.loading-state {
+  gap: 1rem;
+}
+
+@media (max-width: 767.98px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-form {
+    position: static;
+  }
+
+  .ticket-actions {
+    grid-template-columns: 1fr;
+  }
+}

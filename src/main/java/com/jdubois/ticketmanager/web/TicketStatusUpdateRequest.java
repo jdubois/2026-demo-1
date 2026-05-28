@@ -1,0 +1,8 @@
+package com.jdubois.ticketmanager.web;
+
+import com.jdubois.ticketmanager.domain.TicketStatus;
+
+import jakarta.validation.constraints.NotNull;
+
+public record TicketStatusUpdateRequest(@NotNull TicketStatus status) {
+}
