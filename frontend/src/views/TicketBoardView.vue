@@ -26,7 +26,7 @@ const repositoriesCount = computed(() => new Set(store.tickets.map((ticket) => t
 
 const activeStatusLabel = computed(() => {
   if (statusFilter.value === 'ALL') {
-    return 'All statuses'
+    return 'Tous les statuts'
   }
 
   return store.statuses.find((status) => status.value === statusFilter.value)?.label ?? statusFilter.value
@@ -34,25 +34,25 @@ const activeStatusLabel = computed(() => {
 
 const overviewMetrics = computed(() => [
   {
-    label: 'Total tickets',
+    label: 'Tickets suivis',
     value: store.tickets.length,
     icon: 'bi-collection',
-    helper: 'Tracked opportunities',
+    helper: 'Opportunités suivies',
   },
   {
-    label: 'Repositories',
+    label: 'Dépôts',
     value: repositoriesCount.value,
     icon: 'bi-github',
-    helper: 'Open source projects',
+    helper: 'Projets open source',
   },
   {
-    label: 'Pipeline stages',
+    label: 'Étapes du pipeline',
     value: store.statusCounts.length,
     icon: 'bi-diagram-3',
-    helper: 'Managed workflow states',
+    helper: 'États de workflow gérés',
   },
   {
-    label: 'Visible queue',
+    label: 'File visible',
     value: filteredTickets.value.length,
     icon: 'bi-funnel',
     helper: activeStatusLabel.value,
@@ -89,7 +89,7 @@ async function revealTicketForm() {
 }
 
 async function remove(ticket) {
-  if (window.confirm(`Remove "${ticket.title}" from your ticket list?`)) {
+  if (window.confirm(`Retirer "${ticket.title}" de votre liste de tickets ?`)) {
     await store.remove(ticket)
   }
 }
@@ -98,21 +98,21 @@ async function remove(ticket) {
 <template>
   <section id="overview" class="page-header">
     <div>
-      <p class="eyebrow mb-2">Operational workspace</p>
-      <h2>Manage GitHub contribution opportunities with enterprise-grade visibility.</h2>
+      <p class="eyebrow mb-2">Espace opérationnel</p>
+      <h2>Gérez les opportunités de contribution GitHub avec une visibilité enterprise.</h2>
       <p>
-        Track every ticket from intake to completion, monitor status movement, and keep the active work queue focused on
-        the repositories that matter.
+        Suivez chaque ticket de la saisie à la finalisation, surveillez l'avancement des statuts et gardez la file de
+        travail concentrée sur les dépôts prioritaires.
       </p>
     </div>
     <div class="header-panel">
-      <span>Current view</span>
+      <span>Vue courante</span>
       <strong>{{ activeStatusLabel }}</strong>
-      <small>{{ filteredTickets.length }} of {{ store.tickets.length }} tickets visible</small>
+      <small>{{ filteredTickets.length }} sur {{ store.tickets.length }} tickets visibles</small>
     </div>
   </section>
 
-  <section class="metrics-grid" aria-label="Ticket metrics">
+  <section class="metrics-grid" aria-label="Indicateurs des tickets">
     <article v-for="metric in overviewMetrics" :key="metric.label" class="metric-card">
       <span class="metric-icon"><i class="bi" :class="metric.icon"></i></span>
       <div>
@@ -132,8 +132,8 @@ async function remove(ticket) {
       <section id="pipeline" class="panel-card">
         <div class="panel-heading">
           <div>
-            <p class="eyebrow mb-1">Pipeline controls</p>
-            <h3>Status distribution</h3>
+            <p class="eyebrow mb-1">Contrôles du pipeline</p>
+            <h3>Répartition des statuts</h3>
           </div>
           <span class="panel-count">{{ store.tickets.length }}</span>
         </div>
@@ -147,8 +147,8 @@ async function remove(ticket) {
             @click="statusFilter = 'ALL'"
           >
             <span>
-              <strong>All statuses</strong>
-              <small>Complete operating queue</small>
+              <strong>Tous les statuts</strong>
+              <small>File opérationnelle complète</small>
             </span>
             <b>{{ store.tickets.length }}</b>
           </button>
@@ -186,12 +186,12 @@ async function remove(ticket) {
     <section id="tickets" class="queue-section">
       <div class="toolbar-card">
         <div>
-          <p class="eyebrow mb-1">Work queue</p>
+          <p class="eyebrow mb-1">File de travail</p>
           <h3>{{ filteredTickets.length }} tickets</h3>
         </div>
 
         <div class="queue-controls">
-          <label class="visually-hidden" for="search">Search tickets</label>
+          <label class="visually-hidden" for="search">Rechercher des tickets</label>
           <div class="input-group search-control">
             <span class="input-group-text"><i class="bi bi-search"></i></span>
             <input
@@ -199,13 +199,13 @@ async function remove(ticket) {
               v-model="query"
               class="form-control"
               type="search"
-              placeholder="Search title or repository"
+              placeholder="Rechercher par titre ou dépôt"
             />
           </div>
 
-          <label class="visually-hidden" for="statusFilter">Filter status</label>
+          <label class="visually-hidden" for="statusFilter">Filtrer par statut</label>
           <select id="statusFilter" v-model="statusFilter" class="form-select status-select">
-            <option value="ALL">All statuses</option>
+            <option value="ALL">Tous les statuts</option>
             <option v-for="status in store.statuses" :key="status.value" :value="status.value">
               {{ status.label }} ({{ store.statusCounts.find((item) => item.value === status.value)?.count ?? 0 }})
             </option>
@@ -215,13 +215,13 @@ async function remove(ticket) {
 
       <div v-if="store.loading" class="loading-state">
         <div class="spinner-border text-primary" role="status"></div>
-        <span>Loading tickets from the database...</span>
+        <span>Chargement des tickets depuis la base de données...</span>
       </div>
 
       <div v-else-if="filteredTickets.length === 0" class="empty-state">
         <i class="bi bi-inbox"></i>
-        <h2>No matching tickets</h2>
-        <p>Adjust the filters or add a new GitHub issue to start tracking it.</p>
+        <h2>Aucun ticket correspondant</h2>
+        <p>Ajustez les filtres ou ajoutez une issue GitHub pour commencer le suivi.</p>
       </div>
 
       <div v-else class="ticket-list">

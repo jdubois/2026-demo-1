@@ -9,45 +9,45 @@ import { RouterLink, RouterView } from 'vue-router'
         <span class="brand-icon"><i class="bi bi-kanban"></i></span>
         <span>
           <strong>Ticket Manager</strong>
-          <small>Contribution operations</small>
+          <small>Opérations de contribution</small>
         </span>
       </RouterLink>
 
-      <nav class="sidebar-nav" aria-label="Workspace sections">
+      <nav class="sidebar-nav" aria-label="Sections de l'espace de travail">
         <a href="#overview" class="sidebar-link active">
           <i class="bi bi-speedometer2"></i>
-          Operations overview
+          Vue opérationnelle
         </a>
         <a href="#pipeline" class="sidebar-link">
           <i class="bi bi-diagram-3"></i>
-          Status pipeline
+          Pipeline des statuts
         </a>
         <a href="#intake" class="sidebar-link">
           <i class="bi bi-plus-square"></i>
-          Ticket intake
+          Saisie des tickets
         </a>
         <a href="#tickets" class="sidebar-link">
           <i class="bi bi-list-check"></i>
-          Work queue
+          File de travail
         </a>
       </nav>
 
       <div class="sidebar-card">
-        <span class="sidebar-card-label">Workspace</span>
-        <strong>Java OSS desk</strong>
-        <small>GitHub issues curated for reliable first contributions.</small>
+        <span class="sidebar-card-label">Espace de travail</span>
+        <strong>Bureau Java OSS</strong>
+        <small>Issues GitHub sélectionnées pour des premières contributions fiables.</small>
       </div>
     </aside>
 
     <div class="enterprise-main">
       <header class="enterprise-topbar">
         <div>
-          <span class="topbar-eyebrow">Enterprise issue operations</span>
-          <h1>Good first issue command center</h1>
+          <span class="topbar-eyebrow">Opérations enterprise des issues</span>
+          <h1>Centre de pilotage des good first issues</h1>
         </div>
         <div class="topbar-actions">
-          <span class="system-pill"><i class="bi bi-database-check"></i> Live ticket data</span>
-          <span class="system-pill"><i class="bi bi-shield-check"></i> Curated queue</span>
+          <span class="system-pill"><i class="bi bi-database-check"></i> Données tickets en direct</span>
+          <span class="system-pill"><i class="bi bi-shield-check"></i> File sélectionnée</span>
         </div>
       </header>
 

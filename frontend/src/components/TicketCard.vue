@@ -38,7 +38,7 @@ defineEmits(['edit', 'remove', 'status-change'])
 
     <div class="ticket-card-controls">
       <div class="status-control">
-        <label :for="`ticket-status-${ticket.id}`">Status</label>
+        <label :for="`ticket-status-${ticket.id}`">Statut</label>
         <select
           :id="`ticket-status-${ticket.id}`"
           class="form-select form-select-sm"
@@ -54,14 +54,14 @@ defineEmits(['edit', 'remove', 'status-change'])
 
       <div class="ticket-actions">
         <a class="btn btn-sm btn-outline-primary" :href="ticket.link" target="_blank" rel="noreferrer">
-          Open issue <i class="bi bi-box-arrow-up-right ms-1"></i>
+          Ouvrir l'issue <i class="bi bi-box-arrow-up-right ms-1"></i>
         </a>
 
         <button class="btn btn-sm btn-outline-secondary" type="button" @click="$emit('edit', ticket)">
-          <i class="bi bi-pencil-square me-1"></i>Edit
+          <i class="bi bi-pencil-square me-1"></i>Modifier
         </button>
         <button class="btn btn-sm btn-outline-danger" type="button" @click="$emit('remove', ticket)">
-          <i class="bi bi-trash3 me-1"></i>Remove
+          <i class="bi bi-trash3 me-1"></i>Supprimer
         </button>
       </div>
     </div>

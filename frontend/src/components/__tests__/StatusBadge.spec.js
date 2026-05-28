@@ -8,10 +8,10 @@ describe('StatusBadge', () => {
     const wrapper = mount(StatusBadge, {
       props: {
         status: 'SHORTLISTED',
-        statuses: [{ value: 'SHORTLISTED', label: 'Shortlisted' }],
+        statuses: [{ value: 'SHORTLISTED', label: 'Présélectionné' }],
       },
     })
 
-    expect(wrapper.text()).toContain('Shortlisted')
+    expect(wrapper.text()).toContain('Présélectionné')
   })
 })

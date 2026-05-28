@@ -52,26 +52,26 @@ defineExpose({ focusTitle })
   <form class="ticket-form" @submit.prevent="submit">
     <div class="form-heading">
       <div>
-        <p class="eyebrow mb-1">{{ ticket ? 'Refine ticket' : 'Intake form' }}</p>
-        <h3>{{ ticket ? 'Edit tracked issue' : 'Track a good first issue' }}</h3>
+        <p class="eyebrow mb-1">{{ ticket ? 'Affiner le ticket' : 'Formulaire de saisie' }}</p>
+        <h3>{{ ticket ? "Modifier l'issue suivie" : 'Suivre une good first issue' }}</h3>
       </div>
       <button v-if="ticket" class="btn btn-sm btn-outline-secondary" type="button" @click="emit('cancel')">
-        Cancel
+        Annuler
       </button>
     </div>
 
     <div class="mb-3">
-      <label class="form-label" for="title">Issue title</label>
+      <label class="form-label" for="title">Titre de l'issue</label>
       <input id="title" ref="titleInput" v-model.trim="form.title" class="form-control" required maxlength="300" />
     </div>
 
     <div class="mb-3">
-      <label class="form-label" for="repository">GitHub repository</label>
+      <label class="form-label" for="repository">Dépôt GitHub</label>
       <input
         id="repository"
         v-model.trim="form.repository"
         class="form-control"
-        placeholder="owner/repository"
+        placeholder="propriétaire/dépôt"
         required
         maxlength="150"
         pattern="[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
@@ -79,7 +79,7 @@ defineExpose({ focusTitle })
     </div>
 
     <div class="mb-3">
-      <label class="form-label" for="link">GitHub issue link</label>
+      <label class="form-label" for="link">Lien de l'issue GitHub</label>
       <input
         id="link"
         v-model.trim="form.link"
@@ -92,7 +92,7 @@ defineExpose({ focusTitle })
     </div>
 
     <div class="mb-4">
-      <label class="form-label" for="status">Status</label>
+      <label class="form-label" for="status">Statut</label>
       <select id="status" v-model="form.status" class="form-select" required>
         <option v-for="status in statuses" :key="status.value" :value="status.value">
           {{ status.label }}
@@ -102,7 +102,7 @@ defineExpose({ focusTitle })
 
     <button class="btn btn-primary w-100" type="submit" :disabled="saving">
       <span v-if="saving" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
-      {{ ticket ? 'Save changes' : 'Add to queue' }}
+      {{ ticket ? 'Enregistrer les modifications' : 'Ajouter à la file' }}
     </button>
   </form>
 </template>
