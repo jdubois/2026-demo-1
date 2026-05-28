@@ -6,13 +6,16 @@ import {
   deleteTicket,
   fetchStatuses,
   fetchTickets,
+  fetchUsers,
   updateTicket,
+  updateTicketAssignee,
   updateTicketStatus,
 } from '@/services/ticketApi'
 
 export const useTicketStore = defineStore('tickets', () => {
   const tickets = ref([])
   const statuses = ref([])
+  const users = ref([])
   const loading = ref(false)
   const saving = ref(false)
   const error = ref('')
@@ -24,14 +27,17 @@ export const useTicketStore = defineStore('tickets', () => {
     })),
   )
 
+  const assignedCount = computed(() => tickets.value.filter((ticket) => ticket.assignee).length)
+
   async function loadAll() {
     loading.value = true
     error.value = ''
 
     try {
-      const [ticketData, statusData] = await Promise.all([fetchTickets(), fetchStatuses()])
+      const [ticketData, statusData, userData] = await Promise.all([fetchTickets(), fetchStatuses(), fetchUsers()])
       tickets.value = ticketData
       statuses.value = statusData
+      users.value = userData
     } catch (exception) {
       error.value = toMessage(exception)
     } finally {
@@ -55,6 +61,15 @@ export const useTicketStore = defineStore('tickets', () => {
   async function changeStatus(ticket, status) {
     return save(
       () => updateTicketStatus(ticket.id, status),
+      (updated) => {
+        tickets.value = tickets.value.map((item) => (item.id === updated.id ? updated : item))
+      },
+    )
+  }
+
+  async function changeAssignee(ticket, assigneeId) {
+    return save(
+      () => updateTicketAssignee(ticket.id, assigneeId),
       (updated) => {
         tickets.value = tickets.value.map((item) => (item.id === updated.id ? updated : item))
       },
@@ -103,14 +118,17 @@ export const useTicketStore = defineStore('tickets', () => {
   return {
     tickets,
     statuses,
+    users,
     loading,
     saving,
     error,
     statusCounts,
+    assignedCount,
     loadAll,
     add,
     update,
     changeStatus,
+    changeAssignee,
     remove,
   }
 })

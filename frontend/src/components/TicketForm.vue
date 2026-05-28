@@ -10,6 +10,10 @@ const props = defineProps({
     type: Array,
     required: true,
   },
+  users: {
+    type: Array,
+    required: true,
+  },
   saving: {
     type: Boolean,
     default: false,
@@ -23,6 +27,7 @@ const form = reactive({
   repository: '',
   link: '',
   status: 'NEW',
+  assigneeId: null,
 })
 
 watch(
@@ -32,12 +37,17 @@ watch(
     form.repository = ticket?.repository ?? ''
     form.link = ticket?.link ?? ''
     form.status = ticket?.status ?? 'NEW'
+    form.assigneeId = ticket?.assignee?.id ?? null
   },
   { immediate: true },
 )
 
 function submit() {
   emit('submit', { ...form })
+}
+
+function toAssigneeId(value) {
+  return value === '' ? null : Number(value)
 }
 </script>
 
@@ -85,11 +95,26 @@ function submit() {
         />
       </div>
 
-      <div class="mb-4">
+      <div class="mb-3">
         <label class="form-label" for="status">Status</label>
         <select id="status" v-model="form.status" class="form-select" required>
           <option v-for="status in statuses" :key="status.value" :value="status.value">
             {{ status.label }}
+          </option>
+        </select>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label" for="assignee">Assignee</label>
+        <select
+          id="assignee"
+          class="form-select"
+          :value="form.assigneeId ?? ''"
+          @change="form.assigneeId = toAssigneeId($event.target.value)"
+        >
+          <option value="">Unassigned</option>
+          <option v-for="user in users" :key="user.id" :value="user.id">
+            {{ user.username }}
           </option>
         </select>
       </div>

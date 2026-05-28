@@ -6,10 +6,14 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ForeignKey;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -19,7 +23,8 @@ import jakarta.validation.constraints.Pattern;
         name = "ticket",
         indexes = {
             @Index(name = "idx_ticket_repository", columnList = "repository"),
-            @Index(name = "idx_ticket_status", columnList = "status")
+            @Index(name = "idx_ticket_status", columnList = "status"),
+            @Index(name = "idx_ticket_assignee", columnList = "assignee_id")
         })
 public class Ticket {
 
@@ -45,14 +50,23 @@ public class Ticket {
     @Column(nullable = false, length = 30)
     private TicketStatus status = TicketStatus.NEW;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "assignee_id", foreignKey = @ForeignKey(name = "fk_ticket_assignee"))
+    private User assignee;
+
     protected Ticket() {
     }
 
     public Ticket(String title, String repository, String link, TicketStatus status) {
+        this(title, repository, link, status, null);
+    }
+
+    public Ticket(String title, String repository, String link, TicketStatus status, User assignee) {
         this.title = title;
         this.repository = repository;
         this.link = link;
         this.status = status == null ? TicketStatus.NEW : status;
+        this.assignee = assignee;
     }
 
     public Long getId() {
@@ -89,5 +103,13 @@ public class Ticket {
 
     public void setStatus(TicketStatus status) {
         this.status = status == null ? TicketStatus.NEW : status;
+    }
+
+    public User getAssignee() {
+        return assignee;
+    }
+
+    public void setAssignee(User assignee) {
+        this.assignee = assignee;
     }
 }

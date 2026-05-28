@@ -29,6 +29,10 @@ export function fetchStatuses() {
   return request('/tickets/statuses')
 }
 
+export function fetchUsers() {
+  return request('/users')
+}
+
 export function createTicket(ticket) {
   return request('/tickets', {
     method: 'POST',
@@ -47,6 +51,13 @@ export function updateTicketStatus(id, status) {
   return request(`/tickets/${id}/status`, {
     method: 'PATCH',
     body: JSON.stringify({ status }),
+  })
+}
+
+export function updateTicketAssignee(id, assigneeId) {
+  return request(`/tickets/${id}/assignee`, {
+    method: 'PATCH',
+    body: JSON.stringify({ assigneeId }),
   })
 }
 
