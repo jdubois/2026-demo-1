@@ -47,30 +47,42 @@ public class StartupInfoListener implements ApplicationListener<ApplicationReady
 
         String appName = env.getProperty("spring.application.name", "Application");
         String profiles = env.getActiveProfiles().length == 0
-                ? String.join(", ", env.getDefaultProfiles())
-                : String.join(", ", env.getActiveProfiles());
+            ? String.join(", ", env.getDefaultProfiles())
+            : String.join(", ", env.getActiveProfiles());
 
         String viteHint = viteDevServerHint(env);
 
-        String banner = AnsiOutput.toString(
-                "\n",
-                AnsiColor.GREEN, "----------------------------------------------------------\n",
-                AnsiColor.GREEN, "  ", AnsiStyle.BOLD, appName, AnsiStyle.NORMAL,
-                AnsiColor.GREEN, " is running! Access URLs:\n",
-                AnsiColor.GREEN, "  Local:       ", AnsiColor.DEFAULT,
-                protocol, "://localhost:", serverPort, contextPath, "\n",
-                AnsiColor.GREEN, "  External:    ", AnsiColor.DEFAULT,
-                protocol, "://", hostAddress, ":", serverPort, contextPath, "\n",
-                AnsiColor.GREEN, "  API:         ", AnsiColor.DEFAULT,
-                protocol, "://localhost:", serverPort, "/api\n",
-                AnsiColor.GREEN, "  Actuator:    ", AnsiColor.DEFAULT,
-                protocol, "://localhost:", serverPort, "/actuator\n",
-                AnsiColor.GREEN, "  Profile(s):  ", AnsiColor.DEFAULT, profiles, "\n",
-                viteHint,
-                AnsiColor.GREEN, "----------------------------------------------------------",
-                AnsiColor.DEFAULT);
+        // 使用 StringBuilder 构建横幅
+        StringBuilder banner = new StringBuilder();
+        banner.append("\n");
+        banner.append(AnsiOutput.toString(AnsiColor.GREEN, "----------------------------------------------------------\n"));
+        banner.append(AnsiOutput.toString(
+            AnsiColor.GREEN, "  ", AnsiStyle.BOLD, appName, AnsiStyle.NORMAL,
+            AnsiColor.GREEN, " is running! Access URLs:\n"
+        ));
+        // 每一行使用辅助方法
+        banner.append(buildUrlLine("Local", protocol, "localhost", serverPort, contextPath));
+        banner.append(buildUrlLine("External", protocol, hostAddress, serverPort, contextPath));
+        banner.append(buildUrlLine("API", protocol, "localhost", serverPort, "/api"));
+        banner.append(buildUrlLine("Actuator", protocol, "localhost", serverPort, "/actuator"));
+        banner.append(AnsiOutput.toString(AnsiColor.GREEN, "  Profile(s):  ", AnsiColor.DEFAULT, profiles, "\n"));
+        // 判断空字符串而非 null
+        if (!viteHint.isEmpty()) {
+            banner.append(viteHint);
+        }
+        banner.append(AnsiOutput.toString(AnsiColor.GREEN, "----------------------------------------------------------", AnsiColor.DEFAULT));
 
-        log.info(banner);
+        log.info(banner.toString());
+    }
+
+    /**
+     * 辅助方法：生成单行 URL 显示（带颜色和缩进）
+     */
+    private String buildUrlLine(String label, String protocol, String host, String port, String path) {
+        String url = protocol + "://" + host + ":" + port + path;
+        return AnsiOutput.toString(
+            AnsiColor.GREEN, "  ", label, ":       ", AnsiColor.DEFAULT, url, "\n"
+        );
     }
 
     /** If a {@code frontend/} folder exists next to the process, hint at the Vite dev URL. */
@@ -80,13 +92,13 @@ public class StartupInfoListener implements ApplicationListener<ApplicationReady
             return "";
         }
         int vitePort = parsePort(env.getProperty("VITE_PORT"))
-                .or(() -> readVitePort(frontend))
-                .orElse(5173);
+            .or(() -> readVitePort(frontend))
+            .orElse(5173);
         return AnsiOutput.toString(
-                AnsiColor.GREEN, "  Front-end:   ", AnsiColor.DEFAULT,
-                "http://localhost:", String.valueOf(vitePort),
-                "  ", AnsiStyle.FAINT, "(run 'npm run dev' in frontend/ for hot-reload)",
-                AnsiStyle.NORMAL, "\n");
+            AnsiColor.GREEN, "  Front-end:   ", AnsiColor.DEFAULT,
+            "http://localhost:", String.valueOf(vitePort),
+            "  ", AnsiStyle.FAINT, "(run 'npm run dev' in frontend/ for hot-reload)",
+            AnsiStyle.NORMAL, "\n");
     }
 
     private Optional<Integer> readVitePort(Path frontendDir) {
@@ -100,12 +112,12 @@ public class StartupInfoListener implements ApplicationListener<ApplicationReady
             }
             String body = Files.readString(cfg);
             return Arrays.stream(body.split("\n"))
-                    .map(String::trim)
-                    .filter(line -> line.startsWith("port:"))
-                    .findFirst()
-                    .map(line -> line.replaceAll("[^0-9]", ""))
-                    .filter(digits -> !digits.isEmpty())
-                    .map(Integer::parseInt);
+                .map(String::trim)
+                .filter(line -> line.startsWith("port:"))
+                .findFirst()
+                .map(line -> line.replaceAll("[^0-9]", ""))
+                .filter(digits -> !digits.isEmpty())
+                .map(Integer::parseInt);
         } catch (Exception e) {
             return Optional.empty();
         }
